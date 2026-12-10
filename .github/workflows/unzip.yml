@@ -1,0 +1,20 @@
+name: Unzip project
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          ZIP=$(ls *.zip | head -n 1)
+          unzip -q "$ZIP" -d tmp
+          rm -rf tmp/Phone1TapClean/.github
+          cp -r tmp/Phone1TapClean/. .
+          rm -rf tmp "$ZIP"
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add -A
+          git commit -m "Extract project"
+          git push
